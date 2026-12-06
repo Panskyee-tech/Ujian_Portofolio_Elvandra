@@ -150,7 +150,7 @@ function enterJournal() {
     journalScreen.classList.remove("hidden");
     backToIntroBtn.classList.remove("hidden");
     renderRightPage("highlights", "", false);
-  }, 300);
+  }, 260);
 }
 
 welcomeScreen.addEventListener("click", enterJournal);
