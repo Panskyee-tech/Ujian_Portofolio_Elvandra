@@ -1,1 +1,963 @@
+/* =========================================================
+   RESET & VARIABEL TEMA
+========================================================= */
+:root {
+  --bg-dark: #0f172a;
+  --book-red: #8e2824;
+  --book-red-dark: #631916;
+  --gold-accent: #eab308;
+  --parchment: #f5ebd6;
+  --parchment-dark: #e6d5b8;
+  --parchment-card: #efe1c6;
+  --ink-main: #291d14;
+  --ink-muted: #5c4636;
+  --border-brown: #b59b7c;
+}
 
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(circle at 20% 25%, rgba(30, 58, 138, 0.35), transparent 50%),
+    radial-gradient(circle at 80% 75%, rgba(15, 118, 110, 0.25), transparent 50%),
+    linear-gradient(135deg, #0b1120 0%, #172033 50%, #0f172a 100%);
+  color: var(--ink-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================================================
+   LOGO SMK POJOK KIRI ATAS (Proporsional PC & Mobile)
+========================================================= */
+.top-brand {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  transition: transform 0.25s ease;
+}
+
+.top-brand:hover {
+  transform: scale(1.04);
+}
+
+.smk-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* =========================================================
+   TOMBOL KONTROL SUARA & HOME (Pojok Kanan Atas)
+========================================================= */
+.floating-controls {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+}
+
+.control-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+  background: rgba(30, 41, 59, 0.98);
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   LAYAR 1: WELCOME / LOADING SCREEN (Adaptasi Gambar 1)
+========================================================= */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.55) 0%, rgba(5, 8, 17, 0.92) 100%);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.welcome-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.welcome-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: floatSlow 3.5s ease-in-out infinite;
+}
+
+.curved-welcome {
+  width: 320px;
+  max-width: 85vw;
+  height: auto;
+  overflow: visible;
+  margin-bottom: -14px;
+}
+
+.curved-text {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 54px;
+  font-weight: 700;
+  fill: #ffffff;
+  letter-spacing: 3px;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.8));
+}
+
+.paper-icon-wrapper {
+  margin: 6px 0 18px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+  transition: transform 0.3s ease;
+}
+
+.welcome-screen:hover .paper-icon-wrapper {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.paper-icon {
+  width: 74px;
+  height: 74px;
+}
+
+.press-prompt {
+  font-family: 'Nunito', sans-serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  animation: pulseFade 1.8s ease-in-out infinite;
+}
+
+.welcome-tip {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 680px;
+  text-align: center;
+}
+
+.welcome-tip p {
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* =========================================================
+   LAYAR 2: INTERACTIVE JOURNAL BOOK (Adaptasi Gambar 2)
+========================================================= */
+.journal-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 16px 36px;
+  animation: bookAppear 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journal-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1060px;
+}
+
+/* Sampul Buku Merah */
+.book-cover {
+  position: relative;
+  flex: 1;
+  max-width: 840px;
+  background: linear-gradient(145deg, var(--book-red), var(--book-red-dark));
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow: 
+    0 24px 50px rgba(0, 0, 0, 0.65),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  border: 2px solid #4a110f;
+}
+
+/* Aksen Sudut Emas */
+.corner-accent {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--gold-accent);
+  border-style: solid;
+  pointer-events: none;
+}
+.top-left { top: 4px; left: 4px; border-width: 3px 0 0 3px; border-top-left-radius: 8px; }
+.top-right { top: 4px; right: 4px; border-width: 3px 3px 0 0; border-top-right-radius: 8px; }
+.bottom-left { bottom: 4px; left: 4px; border-width: 0 0 3px 3px; border-bottom-left-radius: 8px; }
+.bottom-right { bottom: 4px; right: 4px; border-width: 0 3px 3px 0; border-bottom-right-radius: 8px; }
+
+/* Kontainer Dua Halaman */
+.book-pages {
+  display: grid;
+  grid-template-columns: 1fr 24px 1.15fr;
+  background: var(--parchment);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 25px rgba(139, 98, 56, 0.28);
+  min-height: 510px;
+}
+
+.page {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-left {
+  background: linear-gradient(to right, var(--parchment) 92%, var(--parchment-dark) 100%);
+}
+
+.page-right {
+  background: linear-gradient(to left, var(--parchment) 92%, var(--parchment-dark) 100%);
+  animation: pageFlipIn 0.35s ease;
+}
+
+/* Jilid Spiral Tengah */
+.book-spine {
+  background: linear-gradient(to right, #cbb594, #a38863, #cbb594);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 12px 0;
+  border-left: 1px solid rgba(92, 70, 54, 0.35);
+  border-right: 1px solid rgba(92, 70, 54, 0.35);
+}
+
+.book-spine span {
+  width: 18px;
+  height: 7px;
+  background: linear-gradient(to bottom, #3b2d23, #1c140f);
+  border-radius: 4px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================================
+   ELEMEN HALAMAN KIRI
+========================================================= */
+.journal-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--border-brown);
+}
+
+.journal-header h1 {
+  font-family: 'Kalam', cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+/* Kartu Profil */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--parchment-card);
+  border: 2px solid var(--border-brown);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 6px rgba(41, 29, 20, 0.08);
+}
+
+.avatar-frame {
+  width: 62px;
+  height: 62px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #785a3c;
+  flex-shrink: 0;
+  background: #d6c3a5;
+}
+
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-name {
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--ink-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-level {
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: #d97706;
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.profile-handle {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+.profile-title {
+  font-family: 'Kalam', cursive;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #7c2d12;
+  margin-top: 2px;
+}
+
+/* Search & Highlights Bar */
+.search-bar-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.search-bar-row input {
+  flex: 1;
+  background: #fbf5e8;
+  border: 1.5px solid var(--border-brown);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.84rem;
+  color: var(--ink-main);
+  outline: none;
+}
+
+.search-bar-row input:focus {
+  border-color: #8e2824;
+}
+
+.mini-pill-btn {
+  background: var(--parchment-card);
+  border: 1.5px solid var(--border-brown);
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-main);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mini-pill-btn.active,
+.mini-pill-btn:hover {
+  background: #d97706;
+  color: #fff;
+  border-color: #b45309;
+}
+
+/* Tombol Menu Navigasi Jurnal */
+.journal-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.menu-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: var(--parchment-card);
+  border: 2px solid var(--border-brown);
+  border-radius: 24px;
+  padding: 10px 16px;
+  font-family: 'Kalam', cursive;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+}
+
+.menu-item-btn:hover {
+  background: #e8d3ae;
+  transform: translateX(4px);
+  border-color: #8c6d46;
+}
+
+.menu-item-btn.active {
+  background: #8e2824;
+  color: #fff;
+  border-color: #591614;
+  transform: translateX(4px);
+}
+
+.menu-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-arrow {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* =========================================================
+   ELEMEN HALAMAN KANAN (KONTEN DINAMIS)
+========================================================= */
+.right-header {
+  text-align: center;
+  border-bottom: 2px solid var(--border-brown);
+  padding-bottom: 8px;
+  margin-bottom: 14px;
+}
+
+.right-header h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-main);
+}
+
+.right-header span {
+  font-family: 'Kalam', cursive;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Grid Highlights (Adaptasi kotak kanan Gambar 2) */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.highlight-card {
+  background: var(--parchment-card);
+  border: 1.5px solid var(--border-brown);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.highlight-card.featured {
+  grid-column: span 2;
+}
+
+.highlight-tag {
+  font-family: 'Kalam', cursive;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8e2824;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.highlight-thumb {
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-brown);
+  background: #fff;
+  margin-bottom: 6px;
+}
+
+.highlight-card.featured .highlight-thumb {
+  height: 105px;
+}
+
+.highlight-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink-main);
+}
+
+/* Tampilan About Me */
+.about-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-photo-frame {
+  width: 135px;
+  height: 165px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 3px solid #785a3c;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.about-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-text {
+  background: var(--parchment-card);
+  border: 1.5px solid var(--border-brown);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-main);
+  text-align: justify;
+}
+
+.about-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.badge-item {
+  background: #8e2824;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+/* Tampilan Tech Stack & Skills */
+.skills-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.skill-chip {
+  background: var(--parchment-card);
+  border: 1.5px solid var(--border-brown);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--ink-main);
+}
+
+/* Tampilan Projects Archive */
+.projects-archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 390px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.project-entry {
+  display: flex;
+  gap: 12px;
+  background: var(--parchment-card);
+  border: 1.5px solid var(--border-brown);
+  border-radius: 10px;
+  padding: 10px;
+  align-items: center;
+}
+
+.project-entry-img {
+  width: 96px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1.5px solid #8c6d46;
+  background: #fff;
+  flex-shrink: 0;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+
+.project-entry-img:hover {
+  transform: scale(1.05);
+}
+
+.project-entry-body h3 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink-main);
+  margin-bottom: 2px;
+}
+
+.project-category-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: #b45309;
+  color: #fff;
+  padding: 1px 7px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+}
+
+.project-entry-body p {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+/* Tampilan Contact & Socials */
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--parchment-card);
+  border: 1.5px solid var(--border-brown);
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: var(--ink-main);
+  transition: transform 0.2s ease;
+}
+
+.contact-row:hover {
+  transform: translateX(4px);
+  background: #e8d3ae;
+}
+
+.contact-row strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.contact-row span {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   TAB SAMPING KANAN: QUICK CONNECT (Adaptasi Tab Gambar 2)
+========================================================= */
+.social-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 175px;
+  margin-top: 12px;
+}
+
+.tabs-header {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.social-tab {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.social-tab:hover {
+  transform: translateX(5px);
+  filter: brightness(1.08);
+}
+
+.tab-title {
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.tab-sub {
+  font-size: 0.7rem;
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-wa { background: linear-gradient(135deg, #16a34a, #15803d); }
+.tab-ig { background: linear-gradient(135deg, #e11d48, #c026d3); }
+.tab-gmail { background: linear-gradient(135deg, #ea580c, #dc2626); }
+.tab-tiktok { background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #475569; }
+
+/* =========================================================
+   MODAL ZOOM GAMBAR PROYEK
+========================================================= */
+.image-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+}
+
+.modal-box {
+  position: relative;
+  z-index: 2;
+  background: var(--parchment);
+  border: 3px solid var(--book-red);
+  border-radius: 12px;
+  padding: 14px;
+  max-width: 640px;
+  width: 100%;
+  text-align: center;
+}
+
+.modal-box img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.modal-box p {
+  margin-top: 10px;
+  font-weight: 800;
+  color: var(--ink-main);
+}
+
+.modal-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--book-red);
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+
+/* =========================================================
+   ANIMASI KEYFRAMES
+========================================================= */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes pulseFade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+@keyframes bookAppear {
+  from { opacity: 0; transform: scale(0.95) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes pageFlipIn {
+  from { opacity: 0.35; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN (TABLET & MOBILE / HP)
+========================================================= */
+@media (max-width: 920px) {
+  .journal-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .book-cover {
+    width: 100%;
+  }
+
+  .social-tabs {
+    width: 100%;
+    max-width: 840px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .tabs-header {
+    grid-column: span 2;
+  }
+
+  .social-tab:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 680px) {
+  .top-brand {
+    top: 10px;
+    left: 10px;
+    padding: 4px 8px;
+  }
+
+  .smk-logo {
+    height: 34px;
+  }
+
+  .floating-controls {
+    top: 10px;
+    right: 10px;
+  }
+
+  .control-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .journal-screen {
+    padding: 64px 10px 28px;
+  }
+
+  .book-cover {
+    padding: 10px;
+  }
+
+  /* Ubah buku menjadi tumpukan vertikal di layar HP */
+  .book-pages {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .page {
+    padding: 16px 14px;
+  }
+
+  /* Jilid spiral berubah horizontal memisahkan halaman atas & bawah */
+  .book-spine {
+    flex-direction: row;
+    height: 20px;
+    padding: 0 12px;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid rgba(92, 70, 54, 0.35);
+    border-bottom: 1px solid rgba(92, 70, 54, 0.35);
+  }
+
+  .book-spine span {
+    width: 7px;
+    height: 15px;
+  }
+
+  .skills-list {
+    grid-template-columns: 1fr;
+  }
+
+  .project-entry {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-entry-img {
+    width: 100%;
+    height: 140px;
+  }
+
+  .social-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .tabs-header {
+    grid-column: span 1;
+  }
+}
