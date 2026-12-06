@@ -213,7 +213,7 @@ body {
 }
 
 /* =========================================================
-   LAYAR 2: INTERACTIVE JOURNAL BOOK + ANIMASI BUKU MENYATU
+   LAYAR 2: INTERACTIVE JOURNAL BOOK + ANIMASI BUKU TERBUKA
 ========================================================= */
 .journal-screen {
   min-height: 100vh;
@@ -244,7 +244,7 @@ body {
     0 24px 50px rgba(0, 0, 0, 0.65),
     inset 0 1px 2px rgba(255, 255, 255, 0.25);
   border: 2px solid #4a110f;
-  perspective: 2200px;
+  overflow: hidden;
 }
 
 /* Kontainer Dua Halaman */
@@ -254,64 +254,29 @@ body {
   grid-template-columns: 1fr 24px 1.15fr;
   background: var(--parchment);
   border-radius: 8px;
-  overflow: visible;
+  overflow: hidden;
   box-shadow: inset 0 0 25px rgba(139, 98, 56, 0.28);
   min-height: 510px;
-  transform-style: preserve-3d;
 }
 
-/* Lembaran Kertas Penutup yang Berbalik ke Kiri */
-.book-right-leaf {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 53.5%;
-  height: 100%;
-  z-index: 25;
-  background: linear-gradient(135deg, #f7eedc 0%, #ead8b7 100%);
-  border: 2px solid #c6ab83;
-  border-radius: 0 8px 8px 0;
-  box-shadow: -8px 8px 24px rgba(0, 0, 0, 0.28);
-  transform-origin: left center;
-  backface-visibility: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  opacity: 0;
+/* Gerakan membuka buku yang mulus:
+   Sisi kiri dan sisi kanan membuka melebar dari tengah seperti buku yang dikuakkan */
+.journal-screen:not(.hidden) .book-cover {
+  animation: coverUnfold 0.7s ease-out forwards;
 }
 
-.right-leaf-badge {
-  font-family: 'Kalam', cursive;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: #631916;
-  letter-spacing: 1px;
-  padding: 10px 20px;
-  border: 2px dashed rgba(142, 40, 36, 0.45);
-  border-radius: 10px;
-  background: rgba(255, 250, 240, 0.55);
-}
-
-/* Gerakan menyatu saat buku terbuka:
-   1. Sisi kiri (page-left) ikut berayun terbuka ke kiri
-   2. Lembaran sisi kanan (book-right-leaf) berbalik ke arah kiri
-   3. Isi halaman kanan (page-right) muncul mulus mengikuti terbukanya kertas */
 .journal-screen:not(.hidden) .page-left {
   transform-origin: right center;
-  animation: leftLeafFollowOpen 1.15s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+  animation: leafOpenLeft 0.85s ease-out forwards;
 }
 
-.journal-screen:not(.hidden) .book-right-leaf {
-  animation: rightLeafTurnSmooth 1.15s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
-}
-
-.journal-screen:not(.hidden) .page-right > * {
-  animation: rightContentSmoothIn 0.7s cubic-bezier(0.25, 0.85, 0.35, 1) 0.28s both;
+.journal-screen:not(.hidden) .page-right {
+  transform-origin: left center;
+  animation: leafOpenRight 0.85s ease-out forwards;
 }
 
 .journal-screen:not(.hidden) .social-tabs {
-  animation: tabsSmoothSlide 0.7s cubic-bezier(0.25, 0.85, 0.35, 1) 0.55s both;
+  animation: tabsFadeSlide 0.6s ease-out 0.35s both;
 }
 
 /* Aksen Sudut Emas */
@@ -337,16 +302,14 @@ body {
 
 .page-left {
   background: linear-gradient(to right, var(--parchment) 92%, var(--parchment-dark) 100%);
-  border-radius: 8px 0 0 8px;
 }
 
 .page-right {
   background: linear-gradient(to left, var(--parchment) 92%, var(--parchment-dark) 100%);
-  border-radius: 0 8px 8px 0;
 }
 
 .page-right.flipping {
-  animation: pageFlipIn 0.4s cubic-bezier(0.25, 0.85, 0.35, 1);
+  animation: pageFlipIn 0.3s ease-out;
 }
 
 /* Jilid Spiral Tengah */
@@ -918,7 +881,7 @@ body {
 }
 
 /* =========================================================
-   ANIMASI KEYFRAMES (LUWES, MENYATU & SISI KIRI IKUT TERBUKA)
+   ANIMASI KEYFRAMES (MEMBUKA BUKU HALUS & TIDAK KAKU)
 ========================================================= */
 @keyframes paperSwayLeftRight {
   0%, 100% {
@@ -937,54 +900,45 @@ body {
   50% { opacity: 0.4; }
 }
 
-/* Kertas sisi kiri ikut terayun terbuka dari posisi menutup ke arah kiri */
-@keyframes leftLeafFollowOpen {
+@keyframes coverUnfold {
   0% {
-    opacity: 0.4;
-    transform: perspective(2000px) rotateY(42deg) translateX(18px);
-  }
-  55% {
-    opacity: 1;
-    transform: perspective(2000px) rotateY(-4deg) translateX(0px);
+    opacity: 0.5;
+    transform: scale(0.92);
   }
   100% {
     opacity: 1;
-    transform: perspective(2000px) rotateY(0deg) translateX(0px);
+    transform: scale(1);
   }
 }
 
-/* Lembaran penutup sisi kanan berbalik halus ke arah kiri */
-@keyframes rightLeafTurnSmooth {
+/* Sisi kiri membuka keluar ke arah kiri */
+@keyframes leafOpenLeft {
   0% {
-    opacity: 1;
-    transform: perspective(2000px) rotateY(0deg);
-  }
-  65% {
-    opacity: 0.9;
-    transform: perspective(2000px) rotateY(-128deg);
-  }
-  100% {
-    opacity: 0;
-    transform: perspective(2000px) rotateY(-160deg);
-  }
-}
-
-/* Konten halaman kanan muncul halus setelah lembaran terbuka */
-@keyframes rightContentSmoothIn {
-  0% {
-    opacity: 0;
-    transform: translateX(10px);
+    opacity: 0.3;
+    transform: translateX(35%) scaleX(0.75);
   }
   100% {
     opacity: 1;
-    transform: translateX(0);
+    transform: translateX(0%) scaleX(1);
   }
 }
 
-@keyframes tabsSmoothSlide {
+/* Sisi kanan membuka keluar ke arah kanan */
+@keyframes leafOpenRight {
+  0% {
+    opacity: 0.3;
+    transform: translateX(-35%) scaleX(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0%) scaleX(1);
+  }
+}
+
+@keyframes tabsFadeSlide {
   0% {
     opacity: 0;
-    transform: translateX(-10px);
+    transform: translateX(-12px);
   }
   100% {
     opacity: 1;
@@ -993,13 +947,13 @@ body {
 }
 
 @keyframes pageFlipIn {
-  from {
-    opacity: 0.4;
-    transform: perspective(1200px) rotateY(-12deg);
+  0% {
+    opacity: 0.35;
+    transform: translateX(10px);
   }
-  to {
+  100% {
     opacity: 1;
-    transform: perspective(1200px) rotateY(0deg);
+    transform: translateX(0);
   }
 }
 
@@ -1073,72 +1027,41 @@ body {
     min-height: auto;
   }
 
-  /* Di HP, bagian atas (page-left) dan bawah (book-right-leaf) ikut membuka berkesinambungan */
+  /* Di HP, bagian atas & bawah membuka melebar vertikal */
   .journal-screen:not(.hidden) .page-left {
     transform-origin: bottom center;
-    animation: leftLeafFollowOpenMobile 1.15s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    animation: leafOpenTopMobile 0.85s ease-out forwards;
   }
 
-  @keyframes leftLeafFollowOpenMobile {
-    0% {
-      opacity: 0.4;
-      transform: perspective(1600px) rotateX(-26deg) translateY(14px);
-    }
-    55% {
-      opacity: 1;
-      transform: perspective(1600px) rotateX(3deg) translateY(0px);
-    }
-    100% {
-      opacity: 1;
-      transform: perspective(1600px) rotateX(0deg) translateY(0px);
-    }
-  }
-
-  .book-right-leaf {
-    top: auto;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: 52%;
-    border-radius: 0 0 8px 8px;
+  .journal-screen:not(.hidden) .page-right {
     transform-origin: top center;
+    animation: leafOpenBottomMobile 0.85s ease-out forwards;
   }
 
-  .right-leaf-badge {
-    font-size: 1.15rem;
-    padding: 8px 14px;
-  }
-
-  .journal-screen:not(.hidden) .book-right-leaf {
-    animation: bookOpenUpwardSmooth 1.15s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
-  }
-
-  @keyframes bookOpenUpwardSmooth {
+  @keyframes leafOpenTopMobile {
     0% {
-      opacity: 1;
-      transform: perspective(1600px) rotateX(0deg);
-    }
-    65% {
-      opacity: 0.9;
-      transform: perspective(1600px) rotateX(122deg);
+      opacity: 0.3;
+      transform: translateY(24%) scaleY(0.75);
     }
     100% {
-      opacity: 0;
-      transform: perspective(1600px) rotateX(155deg);
+      opacity: 1;
+      transform: translateY(0%) scaleY(1);
+    }
+  }
+
+  @keyframes leafOpenBottomMobile {
+    0% {
+      opacity: 0.3;
+      transform: translateY(-24%) scaleY(0.75);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0%) scaleY(1);
     }
   }
 
   .page {
     padding: 16px 14px;
-  }
-
-  .page-left {
-    border-radius: 8px 8px 0 0;
-  }
-
-  .page-right {
-    border-radius: 0 0 8px 8px;
   }
 
   .book-spine {
