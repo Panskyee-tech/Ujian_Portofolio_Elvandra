@@ -1,1 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elvandra Sebastiano | Interactive Journal Portfolio</title>
+  <!-- Google Fonts untuk nuansa tulisan jurnal & UI bersih -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
 
+  <!-- Logo SMK Pojok Kiri Atas -->
+  <header class="top-brand">
+    <img src="logo smk.jpeg" alt="Logo SMK Negeri 1 Blitar" class="smk-logo" />
+  </header>
+
+  <!-- Tombol Kontrol Suara & Kembali ke Loading Screen -->
+  <div class="floating-controls">
+    <button id="soundToggle" class="control-btn" title="Aktifkan/Matikan Efek Suara" aria-label="Toggle Sound">
+      🔊
+    </button>
+    <button id="backToIntroBtn" class="control-btn hidden" title="Kembali ke Layar Awal" aria-label="Back to Welcome Screen">
+      🏠
+    </button>
+  </div>
+
+  <!-- =========================================================
+       LAYAR 1: LOADING / WELCOME SCREEN (Adaptasi Gambar 1)
+  ========================================================= -->
+  <section id="welcomeScreen" class="welcome-screen active" role="button" tabindex="0" aria-label="Klik atau tekan tombol apa saja untuk masuk">
+    <div class="welcome-overlay"></div>
+
+    <div class="welcome-center">
+      <!-- Teks Melengkung WELCOME dengan SVG -->
+      <svg class="curved-welcome" viewBox="0 0 360 115" aria-hidden="true">
+        <defs>
+          <path id="welcomeArc" d="M 30,105 Q 180,25 330,105" />
+        </defs>
+        <text width="360" text-anchor="middle">
+          <textPath href="#welcomeArc" startOffset="50%" class="curved-text">
+            WELCOME
+          </textPath>
+        </text>
+      </svg>
+
+      <!-- Ikon Kertas / Dokumen di Tengah -->
+      <div class="paper-icon-wrapper">
+        <svg class="paper-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lembar kertas utama -->
+          <path d="M14 8C14 5.79086 15.7909 4 18 4H38L50 16V56C50 58.2091 48.2091 60 46 60H18C15.7909 60 14 58.2091 14 56V8Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+          <!-- Lipatan sudut kertas -->
+          <path d="M38 4V14C38 15.1046 38.8954 16 40 16H50" fill="#CBD5E1"/>
+          <path d="M38 4L50 16H40C38.8954 16 38 15.1046 38 14V4Z" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Garis-garis tulisan pada kertas -->
+          <line x1="21" y1="26" x2="43" y2="26" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <line x1="21" y1="34" x2="43" y2="34" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+          <line x1="21" y1="42" x2="35" y2="42" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="press-prompt">[press any key or tap to continue]</p>
+    </div>
+
+    <!-- Tip Bawah -->
+    <div class="welcome-tip">
+      <p id="tipText">Tip: Klik kategori di dalam buku jurnal untuk menjelajahi proyek jaringan, database, dan pengembangan web Elvandra!</p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LAYAR 2: MENU UTAMA INTERACTIVE JOURNAL (Adaptasi Gambar 2)
+  ========================================================= -->
+  <main id="journalScreen" class="journal-screen hidden">
+    <div class="journal-wrapper">
+      
+      <!-- Buku Jurnal Utama -->
+      <div class="book-cover">
+        <div class="corner-accent top-left"></div>
+        <div class="corner-accent top-right"></div>
+        <div class="corner-accent bottom-left"></div>
+        <div class="corner-accent bottom-right"></div>
+
+        <div class="book-pages">
+          
+          <!-- HALAMAN KIRI: Identitas & Navigasi Menu -->
+          <div class="page page-left">
+            <div class="journal-header">
+              <span class="journal-icon">📖</span>
+              <h1>Elvandra's Journal</h1>
+            </div>
+
+            <!-- Kartu Profil -->
+            <div class="profile-card">
+              <div class="avatar-frame">
+                <img src="Aboutme.jpeg" alt="Foto Elvandra Sebastiano" />
+              </div>
+              <div class="profile-info">
+                <div class="profile-top-row">
+                  <span class="profile-name">Elvandra Sebastiano</span>
+                  <span class="profile-level">Lv. 11</span>
+                </div>
+                <span class="profile-handle">@vaancong_</span>
+                <span class="profile-title">"Network & Software Engineer"</span>
+              </div>
+            </div>
+
+            <!-- Kolom Pencarian -->
+            <div class="search-bar-row">
+              <input type="text" id="journalSearch" placeholder="Search skills or projects..." aria-label="Cari keahlian atau proyek" />
+              <button type="button" id="resetViewBtn" class="mini-pill-btn active" data-view="highlights">Highlights</button>
+            </div>
+
+            <!-- Daftar Kategori Menu -->
+            <nav class="journal-menu" aria-label="Menu Portofolio">
+              <button type="button" class="menu-item-btn" data-view="about">
+                <span class="menu-left">
+                  <span class="menu-emoji">👤</span>
+                  <span>About Me</span>
+                </span>
+                <span class="menu-arrow">&rsaquo;</span>
+              </button>
+
+              <button type="button" class="menu-item-btn" data-view="skills">
+                <span class="menu-left">
+                  <span class="menu-emoji">🛠️</span>
+                  <span>Tech Stack & Skills (7)</span>
+                </span>
+                <span class="menu-arrow">&rsaquo;</span>
+              </button>
+
+              <button type="button" class="menu-item-btn" data-view="projects">
+                <span class="menu-left">
+                  <span class="menu-emoji">📁</span>
+                  <span>Projects Archive (3)</span>
+                </span>
+                <span class="menu-arrow">&rsaquo;</span>
+              </button>
+
+              <button type="button" class="menu-item-btn" data-view="contact">
+                <span class="menu-left">
+                  <span class="menu-emoji">✉️</span>
+                  <span>Contact & Socials (4)</span>
+                </span>
+                <span class="menu-arrow">&rsaquo;</span>
+              </button>
+            </nav>
+          </div>
+
+          <!-- JILID SPIRAL TENGAH -->
+          <div class="book-spine" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span>
+          </div>
+
+          <!-- HALAMAN KANAN: Konten Dinamis -->
+          <div class="page page-right" id="rightPageContainer">
+            <!-- Konten diisi secara dinamis melalui script.js -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB SAMPING KANAN: Quick Connect / Socials (Adaptasi Tab Gambar 2) -->
+      <aside class="social-tabs" aria-label="Tautan Media Sosial">
+        <div class="tabs-header">Quick Connect</div>
+
+        <a href="https://wa.me/628816085812" target="_blank" rel="noopener noreferrer" class="social-tab tab-wa" data-sound="click">
+          <span class="tab-title">WhatsApp</span>
+          <span class="tab-sub">+628816085812</span>
+        </a>
+
+        <a href="https://instagram.com/vaancong_" target="_blank" rel="noopener noreferrer" class="social-tab tab-ig" data-sound="click">
+          <span class="tab-title">Instagram</span>
+          <span class="tab-sub">@vaancong_</span>
+        </a>
+
+        <a href="mailto:vanzz.yessir20@gmail.com" class="social-tab tab-gmail" data-sound="click">
+          <span class="tab-title">Gmail</span>
+          <span class="tab-sub">vanzz.yessir20@gmail.com</span>
+        </a>
+
+        <a href="https://www.tiktok.com/@paaaantek1945" target="_blank" rel="noopener noreferrer" class="social-tab tab-tiktok" data-sound="click">
+          <span class="tab-title">TikTok</span>
+          <span class="tab-sub">@paaaantek1945</span>
+        </a>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Modal Lightbox untuk Melihat Gambar Proyek Lebih Jelas -->
+  <div id="imageModal" class="image-modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeModalBackdrop"></div>
+    <div class="modal-box">
+      <button type="button" id="closeModalBtn" class="modal-close">&times;</button>
+      <img id="modalImg" src="" alt="Preview Proyek" />
+      <p id="modalCaption"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
