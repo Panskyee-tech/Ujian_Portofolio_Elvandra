@@ -95,12 +95,12 @@ function playPageSound(type = "flip") {
     const now = audioCtx.currentTime;
     if (type === "enter") {
       osc.type = "triangle";
-      osc.frequency.setValueAtTime(320, now);
-      osc.frequency.exponentialRampToValueAtTime(580, now + 0.18);
+      osc.frequency.setValueAtTime(280, now);
+      osc.frequency.exponentialRampToValueAtTime(540, now + 0.22);
       gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
       osc.start(now);
-      osc.stop(now + 0.22);
+      osc.stop(now + 0.26);
     } else {
       osc.type = "sine";
       osc.frequency.setValueAtTime(440, now);
@@ -137,7 +137,7 @@ const closeModalBackdrop = document.getElementById("closeModalBackdrop");
 let isEntered = false;
 
 // =========================================================
-// TRANSISI DARI WELCOME SCREEN KE BUKU JURNAL
+// TRANSISI DARI WELCOME SCREEN KE ANIMASI BUKA BUKU
 // =========================================================
 function enterJournal() {
   if (isEntered) return;
@@ -149,8 +149,8 @@ function enterJournal() {
     welcomeScreen.classList.add("hidden");
     journalScreen.classList.remove("hidden");
     backToIntroBtn.classList.remove("hidden");
-    renderRightPage("highlights");
-  }, 350);
+    renderRightPage("highlights", "", false);
+  }, 320);
 }
 
 welcomeScreen.addEventListener("click", enterJournal);
@@ -186,15 +186,17 @@ soundToggle.addEventListener("click", () => {
 // =========================================================
 // RENDER KONTEN HALAMAN KANAN BUKU JURNAL
 // =========================================================
-function renderRightPage(view, searchQuery = "") {
+function renderRightPage(view, searchQuery = "", animateFlip = true) {
   menuButtons.forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === view);
   });
   resetViewBtn.classList.toggle("active", view === "highlights");
 
-  rightPageContainer.style.animation = "none";
-  void rightPageContainer.offsetHeight;
-  rightPageContainer.style.animation = "pageFlipIn 0.35s ease";
+  rightPageContainer.classList.remove("flipping");
+  if (animateFlip) {
+    void rightPageContainer.offsetHeight;
+    rightPageContainer.classList.add("flipping");
+  }
 
   if (view === "highlights") {
     rightPageContainer.innerHTML = `
