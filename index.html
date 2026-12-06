@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Portofolio | Elvandra Sebastiano</title>
+  <!-- Google Fonts untuk nuansa tulisan jurnal & UI bersih -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Kalam:wght@400;700&family=Nunito:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet" />
@@ -18,16 +19,16 @@
 
   <!-- Tombol Kontrol Suara & Kembali ke Loading Screen -->
   <div class="floating-controls">
-    <button type="button" id="soundToggle" class="control-btn" title="Aktifkan/Matikan Efek Suara" aria-label="Toggle Sound">
+    <button id="soundToggle" class="control-btn" title="Aktifkan/Matikan Efek Suara" aria-label="Toggle Sound">
       🔊
     </button>
-    <button type="button" id="backToIntroBtn" class="control-btn hidden" title="Kembali ke Layar Awal" aria-label="Back to Welcome Screen">
+    <button id="backToIntroBtn" class="control-btn hidden" title="Kembali ke Layar Awal" aria-label="Back to Welcome Screen">
       🏠
     </button>
   </div>
 
   <!-- =========================================================
-       LAYAR 1: LOADING / WELCOME SCREEN
+       LAYAR 1: LOADING / WELCOME SCREEN (Adaptasi Gambar 1)
   ========================================================= -->
   <section id="welcomeScreen" class="welcome-screen active" role="button" tabindex="0" aria-label="Klik atau tekan tombol apa saja untuk masuk">
     <div class="welcome-overlay"></div>
@@ -48,9 +49,12 @@
       <!-- Ikon Kertas / Dokumen Bergoyang Kiri-Kanan di Tengah -->
       <div class="paper-icon-wrapper">
         <svg class="paper-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Lembar kertas utama -->
           <path d="M14 8C14 5.79086 15.7909 4 18 4H38L50 16V56C50 58.2091 48.2091 60 46 60H18C15.7909 60 14 58.2091 14 56V8Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+          <!-- Lipatan sudut kertas -->
           <path d="M38 4V14C38 15.1046 38.8954 16 40 16H50" fill="#CBD5E1"/>
           <path d="M38 4L50 16H40C38.8954 16 38 15.1046 38 14V4Z" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Garis-garis tulisan pada kertas -->
           <line x1="21" y1="26" x2="43" y2="26" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
           <line x1="21" y1="34" x2="43" y2="34" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
           <line x1="21" y1="42" x2="35" y2="42" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
@@ -70,11 +74,11 @@
   </section>
 
   <!-- =========================================================
-       LAYAR 2: MENU UTAMA INTERACTIVE JOURNAL
+       LAYAR 2: MENU UTAMA INTERACTIVE JOURNAL (Adaptasi Gambar 2)
   ========================================================= -->
   <main id="journalScreen" class="journal-screen hidden">
     <div class="journal-wrapper">
-
+      
       <!-- Buku Jurnal Utama -->
       <div class="book-cover">
         <div class="corner-accent top-left"></div>
@@ -83,7 +87,7 @@
         <div class="corner-accent bottom-right"></div>
 
         <div class="book-pages">
-
+          
           <!-- HALAMAN KIRI: Identitas & Navigasi Menu -->
           <div class="page page-left">
             <div class="journal-header">
@@ -163,7 +167,7 @@
         </div>
       </div>
 
-      <!-- TAB SAMPING KANAN: Quick Connect / Socials -->
+      <!-- TAB SAMPING KANAN: Quick Connect / Socials (Adaptasi Tab Gambar 2) -->
       <aside class="social-tabs" aria-label="Tautan Media Sosial">
         <div class="tabs-header">Quick Connect</div>
 
