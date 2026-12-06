@@ -137,7 +137,7 @@ const closeModalBackdrop = document.getElementById("closeModalBackdrop");
 let isEntered = false;
 
 // =========================================================
-// TRANSISI DARI WELCOME SCREEN KE ANIMASI BUKA BUKU
+// TRANSISI DARI WELCOME SCREEN KE ANIMASI MEMBUKA BUKU
 // =========================================================
 function enterJournal() {
   if (isEntered) return;
@@ -150,7 +150,7 @@ function enterJournal() {
     journalScreen.classList.remove("hidden");
     backToIntroBtn.classList.remove("hidden");
     renderRightPage("highlights", "", false);
-  }, 320);
+  }, 300);
 }
 
 welcomeScreen.addEventListener("click", enterJournal);
