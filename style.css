@@ -114,7 +114,7 @@ body {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
 .welcome-overlay {
@@ -213,7 +213,7 @@ body {
 }
 
 /* =========================================================
-   LAYAR 2: INTERACTIVE JOURNAL BOOK + ANIMASI BUKA BUKU
+   LAYAR 2: INTERACTIVE JOURNAL BOOK + ANIMASI MEMBUKA BUKU
 ========================================================= */
 .journal-screen {
   min-height: 100vh;
@@ -232,7 +232,7 @@ body {
   max-width: 1060px;
 }
 
-/* Sampul Buku Merah dengan Perspektif Engsel Kiri */
+/* Sampul Buku Merah */
 .book-cover {
   position: relative;
   flex: 1;
@@ -244,19 +244,34 @@ body {
     0 24px 50px rgba(0, 0, 0, 0.65),
     inset 0 1px 2px rgba(255, 255, 255, 0.25);
   border: 2px solid #4a110f;
-  transform-style: preserve-3d;
-  perspective: 1800px;
+  perspective: 2000px;
 }
 
-/* Sampul Depan yang Mengayun Membuka ke Kiri */
-.book-front-flap {
+/* Kontainer Dua Halaman */
+.book-pages {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 24px 1.15fr;
+  background: var(--parchment);
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: inset 0 0 25px rgba(139, 98, 56, 0.28);
+  min-height: 510px;
+  transform-style: preserve-3d;
+}
+
+/* Lembaran Penutup Kanan yang Berbalik Membuka ke Kiri */
+.book-right-leaf {
   position: absolute;
-  inset: 0;
-  z-index: 20;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #9f2d28 0%, #741e1b 60%, #571412 100%);
-  border: 3px solid #c89d3c;
-  box-shadow: 8px 14px 28px rgba(0, 0, 0, 0.55);
+  top: 0;
+  right: 0;
+  width: 53.5%;
+  height: 100%;
+  z-index: 25;
+  background: linear-gradient(135deg, #9d2b26 0%, #761e1a 100%);
+  border: 2px solid #d4a73c;
+  border-radius: 0 8px 8px 0;
+  box-shadow: -6px 6px 20px rgba(0, 0, 0, 0.35);
   transform-origin: left center;
   backface-visibility: hidden;
   display: flex;
@@ -266,50 +281,32 @@ body {
   opacity: 0;
 }
 
-.flap-emblem {
+.right-leaf-badge {
   font-family: 'Fredoka', sans-serif;
-  font-size: 1.75rem;
+  font-size: 1.45rem;
   color: #fef08a;
-  letter-spacing: 2px;
-  padding: 12px 24px;
+  letter-spacing: 1.5px;
+  padding: 10px 18px;
   border: 2px solid rgba(254, 240, 138, 0.55);
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.18);
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
-}
-
-/* Halaman di Dalam Buku */
-.book-pages {
-  display: grid;
-  grid-template-columns: 1fr 24px 1.15fr;
-  background: var(--parchment);
   border-radius: 8px;
-  overflow: hidden;
-  box-shadow: inset 0 0 25px rgba(139, 98, 56, 0.28);
-  min-height: 510px;
-  transform-origin: left center;
+  background: rgba(0, 0, 0, 0.16);
 }
 
-/* Saat Layar Jurnal Tampil: Jalankan Animasi Buka Buku */
-.journal-screen:not(.hidden) .book-front-flap {
-  animation: frontCoverSwingOpen 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.journal-screen:not(.hidden) .book-pages {
-  animation: pagesSpreadOpen 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* Jalankan Animasi Membuka Buku saat Layar Jurnal Muncul */
+.journal-screen:not(.hidden) .book-right-leaf {
+  animation: bookOpenLeafToLeft 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .journal-screen:not(.hidden) .page-left {
-  animation: leftSheetReveal 0.85s ease 0.25s both;
+  animation: leftPageAppearWhenOpened 0.65s ease 0.12s both;
 }
 
-.journal-screen:not(.hidden) .page-right {
-  animation: rightSheetTurnOpen 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
-  transform-origin: left center;
+.journal-screen:not(.hidden) .page-right > * {
+  animation: rightPageContentReveal 0.55s ease 0.42s both;
 }
 
 .journal-screen:not(.hidden) .social-tabs {
-  animation: tabsPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
+  animation: tabsRevealAfterOpen 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
 }
 
 /* Aksen Sudut Emas */
@@ -335,10 +332,12 @@ body {
 
 .page-left {
   background: linear-gradient(to right, var(--parchment) 92%, var(--parchment-dark) 100%);
+  border-radius: 8px 0 0 8px;
 }
 
 .page-right {
   background: linear-gradient(to left, var(--parchment) 92%, var(--parchment-dark) 100%);
+  border-radius: 0 8px 8px 0;
 }
 
 .page-right.flipping {
@@ -355,6 +354,7 @@ body {
   padding: 12px 0;
   border-left: 1px solid rgba(92, 70, 54, 0.35);
   border-right: 1px solid rgba(92, 70, 54, 0.35);
+  z-index: 6;
 }
 
 .book-spine span {
@@ -913,7 +913,7 @@ body {
 }
 
 /* =========================================================
-   ANIMASI KEYFRAMES
+   ANIMASI KEYFRAMES (MEMBUKA BUKU TERTUTUP KE ARAH KIRI)
 ========================================================= */
 @keyframes paperSwayLeftRight {
   0%, 100% {
@@ -932,42 +932,35 @@ body {
   50% { opacity: 0.4; }
 }
 
-/* Sampul depan mengayun membuka ke kiri */
-@keyframes frontCoverSwingOpen {
+/* Sampul/lembaran sisi kanan membuka ke arah kiri seperti membuka buku */
+@keyframes bookOpenLeafToLeft {
   0% {
     opacity: 1;
     transform: rotateY(0deg);
   }
-  70% {
+  75% {
     opacity: 1;
-    transform: rotateY(-148deg);
+    transform: rotateY(-155deg);
   }
   100% {
     opacity: 0;
-    transform: rotateY(-165deg);
+    transform: rotateY(-175deg);
   }
 }
 
-/* Lembaran buku terbuka melebar dari posisi tertutup */
-@keyframes pagesSpreadOpen {
+@keyframes leftPageAppearWhenOpened {
   0% {
-    opacity: 0.65;
-    transform: scaleX(0.52);
-  }
-  55% {
-    opacity: 1;
-    transform: scaleX(0.96);
+    opacity: 0.25;
   }
   100% {
     opacity: 1;
-    transform: scaleX(1);
   }
 }
 
-@keyframes leftSheetReveal {
+@keyframes rightPageContentReveal {
   0% {
     opacity: 0;
-    transform: translateX(-12px);
+    transform: translateX(12px);
   }
   100% {
     opacity: 1;
@@ -975,22 +968,10 @@ body {
   }
 }
 
-/* Halaman kanan membuka seperti lembaran buku */
-@keyframes rightSheetTurnOpen {
+@keyframes tabsRevealAfterOpen {
   0% {
     opacity: 0;
-    transform: perspective(1200px) rotateY(-55deg);
-  }
-  100% {
-    opacity: 1;
-    transform: perspective(1200px) rotateY(0deg);
-  }
-}
-
-@keyframes tabsPopIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-16px);
+    transform: translateX(-14px);
   }
   100% {
     opacity: 1;
@@ -1066,11 +1047,6 @@ body {
     font-size: 1.15rem;
   }
 
-  .flap-emblem {
-    font-size: 1.25rem;
-    padding: 8px 16px;
-  }
-
   .journal-screen {
     padding: 64px 10px 28px;
   }
@@ -1079,57 +1055,57 @@ body {
     padding: 10px;
   }
 
-  /* Di HP, buku membuka dari atas ke bawah agar sesuai tata letak vertikal */
-  .book-front-flap {
-    transform-origin: top center;
-  }
-
   .book-pages {
     grid-template-columns: 1fr;
     min-height: auto;
+  }
+
+  /* Di HP, bagian bawah/penutup membuka ke atas seperti membuka buku/jurnal ke atas */
+  .book-right-leaf {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 52%;
+    border-radius: 0 0 8px 8px;
     transform-origin: top center;
   }
 
-  .journal-screen:not(.hidden) .book-front-flap {
-    animation: frontCoverSwingOpenMobile 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .right-leaf-badge {
+    font-size: 1.15rem;
+    padding: 8px 14px;
   }
 
-  .journal-screen:not(.hidden) .book-pages {
-    animation: pagesSpreadOpenMobile 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .journal-screen:not(.hidden) .book-right-leaf {
+    animation: bookOpenUpwardMobile 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  @keyframes frontCoverSwingOpenMobile {
+  @keyframes bookOpenUpwardMobile {
     0% {
       opacity: 1;
       transform: rotateX(0deg);
     }
-    70% {
+    75% {
       opacity: 1;
-      transform: rotateX(135deg);
+      transform: rotateX(150deg);
     }
     100% {
       opacity: 0;
-      transform: rotateX(155deg);
-    }
-  }
-
-  @keyframes pagesSpreadOpenMobile {
-    0% {
-      opacity: 0.65;
-      transform: scaleY(0.55);
-    }
-    60% {
-      opacity: 1;
-      transform: scaleY(0.98);
-    }
-    100% {
-      opacity: 1;
-      transform: scaleY(1);
+      transform: rotateX(170deg);
     }
   }
 
   .page {
     padding: 16px 14px;
+  }
+
+  .page-left {
+    border-radius: 8px 8px 0 0;
+  }
+
+  .page-right {
+    border-radius: 0 0 8px 8px;
   }
 
   .book-spine {
