@@ -114,7 +114,7 @@ body {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  transition: opacity 0.55s ease, visibility 0.55s ease;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
 }
 
 .welcome-overlay {
@@ -213,7 +213,7 @@ body {
 }
 
 /* =========================================================
-   LAYAR 2: INTERACTIVE JOURNAL BOOK + ANIMASI BUKA SMOOTH
+   LAYAR 2: INTERACTIVE JOURNAL BOOK + ANIMASI BUKA BUKU
 ========================================================= */
 .journal-screen {
   min-height: 100vh;
@@ -221,23 +221,6 @@ body {
   align-items: center;
   justify-content: center;
   padding: 80px 16px 36px;
-  perspective: 1400px;
-}
-
-.journal-screen:not(.hidden) .journal-wrapper {
-  animation: bookOpenSmooth 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.journal-screen:not(.hidden) .page-left {
-  animation: innerContentFade 0.7s ease 0.22s both;
-}
-
-.journal-screen:not(.hidden) .page-right {
-  animation: innerContentFade 0.75s ease 0.35s both;
-}
-
-.journal-screen:not(.hidden) .social-tabs {
-  animation: tabsSlideSmooth 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
 }
 
 .journal-wrapper {
@@ -249,7 +232,7 @@ body {
   max-width: 1060px;
 }
 
-/* Sampul Buku Merah */
+/* Sampul Buku Merah dengan Perspektif Engsel Kiri */
 .book-cover {
   position: relative;
   flex: 1;
@@ -261,6 +244,72 @@ body {
     0 24px 50px rgba(0, 0, 0, 0.65),
     inset 0 1px 2px rgba(255, 255, 255, 0.25);
   border: 2px solid #4a110f;
+  transform-style: preserve-3d;
+  perspective: 1800px;
+}
+
+/* Sampul Depan yang Mengayun Membuka ke Kiri */
+.book-front-flap {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9f2d28 0%, #741e1b 60%, #571412 100%);
+  border: 3px solid #c89d3c;
+  box-shadow: 8px 14px 28px rgba(0, 0, 0, 0.55);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.flap-emblem {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.75rem;
+  color: #fef08a;
+  letter-spacing: 2px;
+  padding: 12px 24px;
+  border: 2px solid rgba(254, 240, 138, 0.55);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Halaman di Dalam Buku */
+.book-pages {
+  display: grid;
+  grid-template-columns: 1fr 24px 1.15fr;
+  background: var(--parchment);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 25px rgba(139, 98, 56, 0.28);
+  min-height: 510px;
+  transform-origin: left center;
+}
+
+/* Saat Layar Jurnal Tampil: Jalankan Animasi Buka Buku */
+.journal-screen:not(.hidden) .book-front-flap {
+  animation: frontCoverSwingOpen 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.journal-screen:not(.hidden) .book-pages {
+  animation: pagesSpreadOpen 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.journal-screen:not(.hidden) .page-left {
+  animation: leftSheetReveal 0.85s ease 0.25s both;
+}
+
+.journal-screen:not(.hidden) .page-right {
+  animation: rightSheetTurnOpen 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+  transform-origin: left center;
+}
+
+.journal-screen:not(.hidden) .social-tabs {
+  animation: tabsPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both;
 }
 
 /* Aksen Sudut Emas */
@@ -271,22 +320,12 @@ body {
   border-color: var(--gold-accent);
   border-style: solid;
   pointer-events: none;
+  z-index: 5;
 }
 .top-left { top: 4px; left: 4px; border-width: 3px 0 0 3px; border-top-left-radius: 8px; }
 .top-right { top: 4px; right: 4px; border-width: 3px 3px 0 0; border-top-right-radius: 8px; }
 .bottom-left { bottom: 4px; left: 4px; border-width: 0 0 3px 3px; border-bottom-left-radius: 8px; }
 .bottom-right { bottom: 4px; right: 4px; border-width: 0 3px 3px 0; border-bottom-right-radius: 8px; }
-
-/* Kontainer Dua Halaman */
-.book-pages {
-  display: grid;
-  grid-template-columns: 1fr 24px 1.15fr;
-  background: var(--parchment);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: inset 0 0 25px rgba(139, 98, 56, 0.28);
-  min-height: 510px;
-}
 
 .page {
   padding: 20px 22px;
@@ -300,6 +339,9 @@ body {
 
 .page-right {
   background: linear-gradient(to left, var(--parchment) 92%, var(--parchment-dark) 100%);
+}
+
+.page-right.flipping {
   animation: pageFlipIn 0.35s ease;
 }
 
@@ -890,35 +932,65 @@ body {
   50% { opacity: 0.4; }
 }
 
-@keyframes bookOpenSmooth {
+/* Sampul depan mengayun membuka ke kiri */
+@keyframes frontCoverSwingOpen {
   0% {
-    opacity: 0;
-    transform: translateY(28px) scale(0.86) rotateX(14deg);
-  }
-  65% {
     opacity: 1;
+    transform: rotateY(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: rotateY(-148deg);
   }
   100% {
-    opacity: 1;
-    transform: translateY(0) scale(1) rotateX(0deg);
+    opacity: 0;
+    transform: rotateY(-165deg);
   }
 }
 
-@keyframes innerContentFade {
+/* Lembaran buku terbuka melebar dari posisi tertutup */
+@keyframes pagesSpreadOpen {
   0% {
-    opacity: 0;
-    transform: translateY(10px);
+    opacity: 0.65;
+    transform: scaleX(0.52);
+  }
+  55% {
+    opacity: 1;
+    transform: scaleX(0.96);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: scaleX(1);
   }
 }
 
-@keyframes tabsSlideSmooth {
+@keyframes leftSheetReveal {
   0% {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateX(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Halaman kanan membuka seperti lembaran buku */
+@keyframes rightSheetTurnOpen {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-55deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg);
+  }
+}
+
+@keyframes tabsPopIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-16px);
   }
   100% {
     opacity: 1;
@@ -927,8 +999,14 @@ body {
 }
 
 @keyframes pageFlipIn {
-  from { opacity: 0.35; transform: translateX(8px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0.35;
+    transform: perspective(900px) rotateY(-18deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg);
+  }
 }
 
 /* =========================================================
@@ -988,6 +1066,11 @@ body {
     font-size: 1.15rem;
   }
 
+  .flap-emblem {
+    font-size: 1.25rem;
+    padding: 8px 16px;
+  }
+
   .journal-screen {
     padding: 64px 10px 28px;
   }
@@ -996,9 +1079,53 @@ body {
     padding: 10px;
   }
 
+  /* Di HP, buku membuka dari atas ke bawah agar sesuai tata letak vertikal */
+  .book-front-flap {
+    transform-origin: top center;
+  }
+
   .book-pages {
     grid-template-columns: 1fr;
     min-height: auto;
+    transform-origin: top center;
+  }
+
+  .journal-screen:not(.hidden) .book-front-flap {
+    animation: frontCoverSwingOpenMobile 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .journal-screen:not(.hidden) .book-pages {
+    animation: pagesSpreadOpenMobile 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes frontCoverSwingOpenMobile {
+    0% {
+      opacity: 1;
+      transform: rotateX(0deg);
+    }
+    70% {
+      opacity: 1;
+      transform: rotateX(135deg);
+    }
+    100% {
+      opacity: 0;
+      transform: rotateX(155deg);
+    }
+  }
+
+  @keyframes pagesSpreadOpenMobile {
+    0% {
+      opacity: 0.65;
+      transform: scaleY(0.55);
+    }
+    60% {
+      opacity: 1;
+      transform: scaleY(0.98);
+    }
+    100% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
   }
 
   .page {
