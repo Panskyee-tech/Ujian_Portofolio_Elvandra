@@ -95,12 +95,12 @@ function playPageSound(type = "flip") {
     const now = audioCtx.currentTime;
     if (type === "enter") {
       osc.type = "triangle";
-      osc.frequency.setValueAtTime(280, now);
-      osc.frequency.exponentialRampToValueAtTime(540, now + 0.22);
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(580, now + 0.18);
       gain.gain.setValueAtTime(0.12, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
       osc.start(now);
-      osc.stop(now + 0.26);
+      osc.stop(now + 0.22);
     } else {
       osc.type = "sine";
       osc.frequency.setValueAtTime(440, now);
@@ -111,7 +111,7 @@ function playPageSound(type = "flip") {
       osc.stop(now + 0.1);
     }
   } catch (e) {
-    // Abaikan jika browser memblokir audio
+    // Abaikan jika browser memblokir autoplay audio
   }
 }
 
@@ -149,18 +149,11 @@ function enterJournal() {
     welcomeScreen.classList.add("hidden");
     journalScreen.classList.remove("hidden");
     backToIntroBtn.classList.remove("hidden");
-    renderRightPage("highlights", "", false);
-  }, 250);
+    renderRightPage("highlights");
+  }, 450);
 }
 
 welcomeScreen.addEventListener("click", enterJournal);
-welcomeScreen.addEventListener("keydown", (e) => {
-  if (!isEntered && (e.key === "Enter" || e.key === " ")) {
-    e.preventDefault();
-    enterJournal();
-  }
-});
-
 document.addEventListener("keydown", (e) => {
   if (!isEntered) {
     enterJournal();
@@ -186,17 +179,17 @@ soundToggle.addEventListener("click", () => {
 // =========================================================
 // RENDER KONTEN HALAMAN KANAN BUKU JURNAL
 // =========================================================
-function renderRightPage(view, searchQuery = "", animateFlip = true) {
+function renderRightPage(view, searchQuery = "") {
+  // Update status tombol aktif
   menuButtons.forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.view === view);
   });
   resetViewBtn.classList.toggle("active", view === "highlights");
 
-  rightPageContainer.classList.remove("flipping");
-  if (animateFlip) {
-    void rightPageContainer.offsetHeight;
-    rightPageContainer.classList.add("flipping");
-  }
+  // Reset animasi halaman kanan
+  rightPageContainer.style.animation = "none";
+  rightPageContainer.offsetHeight;
+  rightPageContainer.style.animation = "pageFlipIn 0.35s ease";
 
   if (view === "highlights") {
     rightPageContainer.innerHTML = `
@@ -205,17 +198,17 @@ function renderRightPage(view, searchQuery = "", animateFlip = true) {
         <span>- Karya Unggulan & Keahlian -</span>
       </div>
       <div class="highlights-grid">
-        <div class="highlight-card featured" data-goto="projects">
+        <div class="highlight-card featured" onclick="renderRightPage('projects')">
           <span class="highlight-tag">★ Featured Network Project ★</span>
           <img src="${portfolioData.projects[0].image}" alt="${portfolioData.projects[0].title}" class="highlight-thumb" />
           <div class="highlight-title">${portfolioData.projects[0].category} — ${portfolioData.projects[0].title}</div>
         </div>
-        <div class="highlight-card" data-goto="projects">
+        <div class="highlight-card" onclick="renderRightPage('projects')">
           <span class="highlight-tag">- Web & Database -</span>
           <img src="${portfolioData.projects[1].image}" alt="${portfolioData.projects[1].title}" class="highlight-thumb" />
           <div class="highlight-title">${portfolioData.projects[1].title}</div>
         </div>
-        <div class="highlight-card" data-goto="projects">
+        <div class="highlight-card" onclick="renderRightPage('projects')">
           <span class="highlight-tag">- Router & Hotspot -</span>
           <img src="${portfolioData.projects[2].image}" alt="${portfolioData.projects[2].title}" class="highlight-thumb" />
           <div class="highlight-title">${portfolioData.projects[2].category} (${portfolioData.projects[2].title})</div>
@@ -284,12 +277,11 @@ function renderRightPage(view, searchQuery = "", animateFlip = true) {
           .map(
             (proj) => `
             <article class="project-entry">
-              <img
-                src="${proj.image}"
-                alt="${proj.title}"
-                class="project-entry-img"
-                data-zoom-src="${proj.image}"
-                data-zoom-caption="${proj.category} — ${proj.title}"
+              <img 
+                src="${proj.image}" 
+                alt="${proj.title}" 
+                class="project-entry-img" 
+                onclick="openImageModal('${proj.image}', '${proj.category} — ${proj.title}')"
                 title="Klik untuk memperbesar gambar"
               />
               <div class="project-entry-body">
@@ -338,21 +330,6 @@ function renderRightPage(view, searchQuery = "", animateFlip = true) {
     `;
   }
 }
-
-// Event Delegation untuk elemen dinamis di halaman kanan
-rightPageContainer.addEventListener("click", (e) => {
-  const zoomTarget = e.target.closest("[data-zoom-src]");
-  if (zoomTarget) {
-    openImageModal(zoomTarget.dataset.zoomSrc, zoomTarget.dataset.zoomCaption);
-    return;
-  }
-
-  const gotoTarget = e.target.closest("[data-goto]");
-  if (gotoTarget) {
-    playPageSound("flip");
-    renderRightPage(gotoTarget.dataset.goto);
-  }
-});
 
 // Event Listener Tombol Menu Jurnal
 menuButtons.forEach((btn) => {
