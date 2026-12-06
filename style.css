@@ -98,7 +98,7 @@ body {
 }
 
 /* =========================================================
-   LAYAR 1: WELCOME / LOADING SCREEN (Adaptasi Gambar 1)
+   LAYAR 1: WELCOME / LOADING SCREEN (Adaptasi Gambar 1 + background.jpg)
 ========================================================= */
 .welcome-screen {
   position: fixed;
@@ -110,8 +110,18 @@ body {
   align-items: center;
   cursor: pointer;
   padding: 20px;
-  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.55) 0%, rgba(5, 8, 17, 0.92) 100%);
+  background-image: url("background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.welcome-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.35) 0%, rgba(5, 8, 17, 0.72) 100%);
+  pointer-events: none;
 }
 
 .welcome-screen.fade-out {
@@ -120,11 +130,12 @@ body {
 }
 
 .welcome-center {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  animation: floatSlow 3.5s ease-in-out infinite;
 }
 
 .curved-welcome {
@@ -141,17 +152,20 @@ body {
   font-weight: 700;
   fill: #ffffff;
   letter-spacing: 3px;
-  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.8));
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.85));
 }
 
+/* Animasi goyang kiri-kanan sekitar kertas dokumen selama belum diklik */
 .paper-icon-wrapper {
-  margin: 6px 0 18px;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
-  transition: transform 0.3s ease;
+  margin: 6px 0 8px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.8));
+  transform-origin: center center;
+  animation: paperSwayLeftRight 2.2s ease-in-out infinite;
+  transition: transform 0.25s ease;
 }
 
 .welcome-screen:hover .paper-icon-wrapper {
-  transform: scale(1.08) rotate(-3deg);
+  filter: drop-shadow(0 8px 18px rgba(255, 255, 255, 0.35));
 }
 
 .paper-icon {
@@ -159,19 +173,30 @@ body {
   height: 74px;
 }
 
+.portfolio-badge-label {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);
+}
+
 .press-prompt {
   font-family: 'Nunito', sans-serif;
   font-style: italic;
   font-size: 1.05rem;
-  font-weight: 600;
-  color: #e2e8f0;
+  font-weight: 700;
+  color: #f1f5f9;
   letter-spacing: 0.5px;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
   animation: pulseFade 1.8s ease-in-out infinite;
 }
 
 .welcome-tip {
   position: absolute;
+  z-index: 2;
   bottom: 28px;
   left: 50%;
   transform: translateX(-50%);
@@ -181,10 +206,10 @@ body {
 }
 
 .welcome-tip p {
-  color: #cbd5e1;
+  color: #e2e8f0;
   font-size: 0.88rem;
   line-height: 1.4;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
 }
 
 /* =========================================================
@@ -832,9 +857,16 @@ body {
 /* =========================================================
    ANIMASI KEYFRAMES
 ========================================================= */
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+@keyframes paperSwayLeftRight {
+  0%, 100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-11px) rotate(-7deg);
+  }
+  75% {
+    transform: translateX(11px) rotate(7deg);
+  }
 }
 
 @keyframes pulseFade {
@@ -903,6 +935,10 @@ body {
     width: 36px;
     height: 36px;
     font-size: 1rem;
+  }
+
+  .portfolio-badge-label {
+    font-size: 1.15rem;
   }
 
   .journal-screen {
