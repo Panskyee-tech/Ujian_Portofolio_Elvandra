@@ -19,6 +19,15 @@ const portfolioData = {
   ],
   projects: [
     {
+      id: "kas-kelas",
+      category: "Web Kas Kelas",
+      title: "Kas XI TJKT 1 — Tagihan Otomatis WhatsApp",
+      description: "Web kas kelas untuk memudahkan bendahara menagih uang kas tanpa perlu berkeliling—cukup sekali klik, pesan tagihan langsung terkirim ke tujuan melalui WhatsApp.",
+      image: "github.jpg",
+      url: "https://panskyee-tech.github.io/Kas-XI-TJKT-1/",
+      badge: "Kas Kelas & WhatsApp"
+    },
+    {
       id: "cisco",
       category: "Jaringan",
       title: "Konfigurasi Jaringan",
@@ -120,7 +129,7 @@ function playPageSound(type = "flip") {
 // =========================================================
 const welcomeScreen = document.getElementById("welcomeScreen");
 const journalScreen = document.getElementById("journalScreen");
-const openBookCard = document.getElementById("openBookCard");
+const book3dStage = document.getElementById("book3dStage");
 const rightPageContainer = document.getElementById("rightPageContainer");
 const menuButtons = document.querySelectorAll(".menu-item-btn");
 const resetViewBtn = document.getElementById("resetViewBtn");
@@ -137,18 +146,18 @@ const closeModalBackdrop = document.getElementById("closeModalBackdrop");
 
 let isEntered = false;
 
-function triggerOpenBookCardAnimation() {
-  if (!openBookCard) return;
-  openBookCard.classList.remove("is-opening");
-  void openBookCard.offsetWidth;
-  openBookCard.classList.add("is-opening");
+function trigger3dBookOpen() {
+  if (!book3dStage) return;
+  book3dStage.classList.remove("is-opening-3d");
+  void book3dStage.offsetWidth;
+  book3dStage.classList.add("is-opening-3d");
   setTimeout(() => {
-    openBookCard.classList.remove("is-opening");
-  }, 900);
+    book3dStage.classList.remove("is-opening-3d");
+  }, 1200);
 }
 
 // =========================================================
-// TRANSISI DARI WELCOME SCREEN KE MENU UTAMA (background2.jpg + OPENBOOK CARD)
+// TRANSISI DARI WELCOME SCREEN KE MENU UTAMA (3D BOOK OPEN)
 // =========================================================
 function enterJournal() {
   if (isEntered) return;
@@ -161,7 +170,7 @@ function enterJournal() {
     journalScreen.classList.remove("hidden");
     backToIntroBtn.classList.remove("hidden");
     renderRightPage("highlights", "", false);
-    triggerOpenBookCardAnimation();
+    trigger3dBookOpen();
   }, 240);
 }
 
@@ -181,13 +190,13 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Klik di area kosong/latar menu utama juga bisa memutar ulang openbook card animation
+// Klik di area kosong/latar menu utama memutar ulang 3D book open
 journalScreen.addEventListener("click", (e) => {
   if (!isEntered) return;
   const clickedInteractive = e.target.closest("button, a, input, .highlight-card, .project-entry-img");
   if (!clickedInteractive) {
     playPageSound("flip");
-    triggerOpenBookCardAnimation();
+    trigger3dBookOpen();
   }
 });
 
@@ -228,19 +237,19 @@ function renderRightPage(view, searchQuery = "", animateFlip = true) {
       </div>
       <div class="highlights-grid">
         <div class="highlight-card featured" data-goto="projects">
-          <span class="highlight-tag">★ Featured Network Project ★</span>
+          <span class="highlight-tag">★ Featured Project — Kas XI TJKT 1 ★</span>
           <img src="${portfolioData.projects[0].image}" alt="${portfolioData.projects[0].title}" class="highlight-thumb" />
-          <div class="highlight-title">${portfolioData.projects[0].category} — ${portfolioData.projects[0].title}</div>
+          <div class="highlight-title">${portfolioData.projects[0].title}</div>
         </div>
         <div class="highlight-card" data-goto="projects">
-          <span class="highlight-tag">- Web & Database -</span>
+          <span class="highlight-tag">- Jaringan & Routing -</span>
           <img src="${portfolioData.projects[1].image}" alt="${portfolioData.projects[1].title}" class="highlight-thumb" />
           <div class="highlight-title">${portfolioData.projects[1].title}</div>
         </div>
         <div class="highlight-card" data-goto="projects">
-          <span class="highlight-tag">- Router & Hotspot -</span>
+          <span class="highlight-tag">- Web Kasir & Mikrotik -</span>
           <img src="${portfolioData.projects[2].image}" alt="${portfolioData.projects[2].title}" class="highlight-thumb" />
-          <div class="highlight-title">${portfolioData.projects[2].category} (${portfolioData.projects[2].title})</div>
+          <div class="highlight-title">${portfolioData.projects[2].title}</div>
         </div>
       </div>
     `;
@@ -318,6 +327,11 @@ function renderRightPage(view, searchQuery = "", animateFlip = true) {
                 <span class="project-category-pill">${proj.category}</span>
                 <h3>${proj.title}</h3>
                 <p>${proj.description}</p>
+                ${
+                  proj.url
+                    ? `<a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="project-demo-link">Buka Web Kas Kelas &rarr;</a>`
+                    : ""
+                }
               </div>
             </article>
           `
