@@ -70,98 +70,111 @@
   </section>
 
   <!-- =========================================================
-       LAYAR 2: MENU UTAMA INTERACTIVE JOURNAL
+       LAYAR 2: MENU UTAMA INTERACTIVE JOURNAL + 3D BOOK
   ========================================================= -->
   <main id="journalScreen" class="journal-screen hidden">
     <div class="journal-backdrop" aria-hidden="true"></div>
 
     <div class="journal-wrapper">
 
-      <!-- Buku Jurnal Utama (Open-Book Animation Card) -->
-      <div class="book-cover openbook-card" id="openBookCard">
-        <div class="corner-accent top-left"></div>
-        <div class="corner-accent top-right"></div>
-        <div class="corner-accent bottom-left"></div>
-        <div class="corner-accent bottom-right"></div>
+      <!-- Wadah Perspektif 3D Buku -->
+      <div class="book-3d-stage" id="book3dStage">
 
-        <div class="book-pages">
+        <!-- Sampul / Halaman Depan 3D yang Terbuka Mengayun ke Kiri -->
+        <div class="book-3d-front-cover" aria-hidden="true">
+          <div class="front-cover-inner">
+            <span class="front-cover-crest">JOURNAL &bull; XI TJKT 1</span>
+            <h2 class="front-cover-title">My Portofolio</h2>
+            <p class="front-cover-sub">Elvandra Sebastiano</p>
+          </div>
+        </div>
 
-          <!-- HALAMAN KIRI: Identitas & Navigasi Menu -->
-          <div class="page page-left">
-            <div class="journal-header">
-              <span class="journal-icon">📖</span>
-              <h1>My Portofolio</h1>
-            </div>
+        <!-- Buku Jurnal Utama -->
+        <div class="book-cover">
+          <div class="corner-accent top-left"></div>
+          <div class="corner-accent top-right"></div>
+          <div class="corner-accent bottom-left"></div>
+          <div class="corner-accent bottom-right"></div>
 
-            <!-- Kartu Profil -->
-            <div class="profile-card">
-              <div class="avatar-frame">
-                <img src="Aboutme.jpeg" alt="Foto Elvandra Sebastiano" />
+          <div class="book-pages">
+
+            <!-- HALAMAN KIRI: Identitas & Navigasi Menu -->
+            <div class="page page-left">
+              <div class="journal-header">
+                <span class="journal-icon">📖</span>
+                <h1>My Portofolio</h1>
               </div>
-              <div class="profile-info">
-                <div class="profile-top-row">
-                  <span class="profile-name">Elvandra Sebastiano</span>
-                  <span class="profile-level">Lv. 11</span>
+
+              <!-- Kartu Profil -->
+              <div class="profile-card">
+                <div class="avatar-frame">
+                  <img src="Aboutme.jpeg" alt="Foto Elvandra Sebastiano" />
                 </div>
-                <span class="profile-handle">@vaancong_</span>
-                <span class="profile-title">"Network & Software Engineer"</span>
+                <div class="profile-info">
+                  <div class="profile-top-row">
+                    <span class="profile-name">Elvandra Sebastiano</span>
+                    <span class="profile-level">Lv. 11</span>
+                  </div>
+                  <span class="profile-handle">@vaancong_</span>
+                  <span class="profile-title">"Network & Software Engineer"</span>
+                </div>
               </div>
+
+              <!-- Kolom Pencarian -->
+              <div class="search-bar-row">
+                <input type="text" id="journalSearch" placeholder="Search skills or projects..." aria-label="Cari keahlian atau proyek" />
+                <button type="button" id="resetViewBtn" class="mini-pill-btn active" data-view="highlights">Highlights</button>
+              </div>
+
+              <!-- Daftar Kategori Menu -->
+              <nav class="journal-menu" aria-label="Menu Portofolio">
+                <button type="button" class="menu-item-btn" data-view="about">
+                  <span class="menu-left">
+                    <span class="menu-emoji">👤</span>
+                    <span>About Me</span>
+                  </span>
+                  <span class="menu-arrow">&rsaquo;</span>
+                </button>
+
+                <button type="button" class="menu-item-btn" data-view="skills">
+                  <span class="menu-left">
+                    <span class="menu-emoji">🛠️</span>
+                    <span>Tech Stack & Skills (7)</span>
+                  </span>
+                  <span class="menu-arrow">&rsaquo;</span>
+                </button>
+
+                <button type="button" class="menu-item-btn" data-view="projects">
+                  <span class="menu-left">
+                    <span class="menu-emoji">📁</span>
+                    <span>Projects Archive (4)</span>
+                  </span>
+                  <span class="menu-arrow">&rsaquo;</span>
+                </button>
+
+                <button type="button" class="menu-item-btn" data-view="contact">
+                  <span class="menu-left">
+                    <span class="menu-emoji">✉️</span>
+                    <span>Contact & Socials (4)</span>
+                  </span>
+                  <span class="menu-arrow">&rsaquo;</span>
+                </button>
+              </nav>
             </div>
 
-            <!-- Kolom Pencarian -->
-            <div class="search-bar-row">
-              <input type="text" id="journalSearch" placeholder="Search skills or projects..." aria-label="Cari keahlian atau proyek" />
-              <button type="button" id="resetViewBtn" class="mini-pill-btn active" data-view="highlights">Highlights</button>
+            <!-- JILID SPIRAL TENGAH -->
+            <div class="book-spine" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span>
             </div>
 
-            <!-- Daftar Kategori Menu -->
-            <nav class="journal-menu" aria-label="Menu Portofolio">
-              <button type="button" class="menu-item-btn" data-view="about">
-                <span class="menu-left">
-                  <span class="menu-emoji">👤</span>
-                  <span>About Me</span>
-                </span>
-                <span class="menu-arrow">&rsaquo;</span>
-              </button>
+            <!-- HALAMAN KANAN: Konten Dinamis -->
+            <div class="page page-right" id="rightPageContainer">
+              <!-- Konten diisi secara dinamis melalui script.js -->
+            </div>
 
-              <button type="button" class="menu-item-btn" data-view="skills">
-                <span class="menu-left">
-                  <span class="menu-emoji">🛠️</span>
-                  <span>Tech Stack & Skills (7)</span>
-                </span>
-                <span class="menu-arrow">&rsaquo;</span>
-              </button>
-
-              <button type="button" class="menu-item-btn" data-view="projects">
-                <span class="menu-left">
-                  <span class="menu-emoji">📁</span>
-                  <span>Projects Archive (3)</span>
-                </span>
-                <span class="menu-arrow">&rsaquo;</span>
-              </button>
-
-              <button type="button" class="menu-item-btn" data-view="contact">
-                <span class="menu-left">
-                  <span class="menu-emoji">✉️</span>
-                  <span>Contact & Socials (4)</span>
-                </span>
-                <span class="menu-arrow">&rsaquo;</span>
-              </button>
-            </nav>
           </div>
-
-          <!-- JILID SPIRAL TENGAH -->
-          <div class="book-spine" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span><span></span><span></span>
-            <span></span><span></span>
-          </div>
-
-          <!-- HALAMAN KANAN: Konten Dinamis -->
-          <div class="page page-right" id="rightPageContainer">
-            <!-- Konten diisi secara dinamis melalui script.js -->
-          </div>
-
         </div>
       </div>
 
