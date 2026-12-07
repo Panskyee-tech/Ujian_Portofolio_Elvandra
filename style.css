@@ -209,7 +209,7 @@ body {
 }
 
 /* =========================================================
-   LAYAR 2: MENU UTAMA + background2.jpg + OPENBOOK CARD
+   LAYAR 2: MENU UTAMA + bacground2.jpg + 3D ANIMATION BOOK
 ========================================================= */
 .journal-screen {
   position: relative;
@@ -218,7 +218,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 80px 16px 36px;
-  background-image: url("background2.jpg");
+  background-image: url("bacground2.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -228,8 +228,7 @@ body {
 .journal-backdrop {
   position: fixed;
   inset: 0;
-  background: linear-gradient(135deg, rgba(11, 17, 32, 0.62) 0%, rgba(15, 23, 42, 0.52) 100%);
-  backdrop-filter: blur(2px);
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.28) 0%, rgba(5, 8, 17, 0.62) 100%);
   z-index: 0;
   pointer-events: none;
 }
@@ -245,11 +244,87 @@ body {
   max-width: 1060px;
 }
 
-/* Sampul Buku / OpenBook Card */
-.book-cover {
+/* Tahap Perspektif 3D Buku */
+.book-3d-stage {
   position: relative;
   flex: 1;
   max-width: 840px;
+  perspective: 2200px;
+  transform-style: preserve-3d;
+}
+
+/* Sampul Depan 3D yang Mengayun Terbuka ke Kiri */
+.book-3d-front-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: linear-gradient(145deg, #9e2d28, #5c1613);
+  border: 3px solid var(--gold-accent);
+  border-radius: 14px;
+  box-shadow:
+    12px 18px 38px rgba(0, 0, 0, 0.65),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.front-cover-inner {
+  text-align: center;
+  padding: 24px 32px;
+  border: 2px solid rgba(234, 179, 8, 0.65);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+  color: #fff;
+}
+
+.front-cover-crest {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fde047;
+  margin-bottom: 6px;
+}
+
+.front-cover-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.front-cover-sub {
+  font-family: 'Kalam', cursive;
+  font-size: 1.15rem;
+  color: #f5ebd6;
+  margin-top: 4px;
+}
+
+/* Jalankan 3D Book Open saat menu utama muncul atau di-klik ulang */
+.journal-screen:not(.hidden) .book-3d-front-cover,
+.book-3d-stage.is-opening-3d .book-3d-front-cover {
+  animation: book3dCoverSwingOpen 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.journal-screen:not(.hidden) .book-cover,
+.book-3d-stage.is-opening-3d .book-cover {
+  animation: book3dBodySettle 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.journal-screen:not(.hidden) .social-tabs {
+  animation: tabsFadeSlide 0.65s ease-out 0.45s both;
+}
+
+/* Sampul Buku Merah */
+.book-cover {
+  position: relative;
+  width: 100%;
   background: linear-gradient(145deg, var(--book-red), var(--book-red-dark));
   padding: 14px;
   border-radius: 14px;
@@ -257,30 +332,7 @@ body {
     0 24px 50px rgba(0, 0, 0, 0.72),
     inset 0 1px 2px rgba(255, 255, 255, 0.25);
   border: 2px solid #4a110f;
-  overflow: hidden;
-  transform-origin: center center;
-}
-
-/* Animasi OpenBook Card saat menu utama muncul atau dipicu ulang */
-.journal-screen:not(.hidden) .openbook-card,
-.openbook-card.is-opening {
-  animation: openBookCardReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.journal-screen:not(.hidden) .openbook-card .page-left,
-.openbook-card.is-opening .page-left {
-  transform-origin: right center;
-  animation: openBookLeftLeaf 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.journal-screen:not(.hidden) .openbook-card .page-right,
-.openbook-card.is-opening .page-right {
-  transform-origin: left center;
-  animation: openBookRightLeaf 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.journal-screen:not(.hidden) .social-tabs {
-  animation: tabsFadeSlide 0.6s ease-out 0.3s both;
+  transform-style: preserve-3d;
 }
 
 /* Kontainer Dua Halaman */
@@ -325,7 +377,7 @@ body {
 }
 
 .page-right.flipping {
-  animation: pageFlipIn 0.32s ease-out;
+  animation: pageFlipIn 0.35s ease-out;
 }
 
 /* Jilid Spiral Tengah */
@@ -597,7 +649,7 @@ body {
 
 .highlight-thumb {
   width: 100%;
-  height: 82px;
+  height: 78px;
   object-fit: cover;
   border-radius: 6px;
   border: 1px solid var(--border-brown);
@@ -606,11 +658,11 @@ body {
 }
 
 .highlight-card.featured .highlight-thumb {
-  height: 105px;
+  height: 92px;
 }
 
 .highlight-title {
-  font-size: 0.85rem;
+  font-size: 0.83rem;
   font-weight: 800;
   color: var(--ink-main);
 }
@@ -744,6 +796,22 @@ body {
   font-size: 0.8rem;
   line-height: 1.4;
   color: var(--ink-muted);
+}
+
+.project-demo-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #8e2824;
+  text-decoration: none;
+  border-bottom: 1.5px solid #8e2824;
+  transition: color 0.2s ease;
+}
+
+.project-demo-link:hover {
+  color: #b45309;
+  border-color: #b45309;
 }
 
 /* Tampilan Contact & Socials */
@@ -897,7 +965,7 @@ body {
 }
 
 /* =========================================================
-   ANIMASI KEYFRAMES (OPENBOOK CARD & TRANSISI)
+   ANIMASI KEYFRAMES (3D BOOK OPENING)
 ========================================================= */
 @keyframes paperSwayLeftRight {
   0%, 100% {
@@ -916,36 +984,35 @@ body {
   50% { opacity: 0.4; }
 }
 
-@keyframes openBookCardReveal {
+/* Sampul depan 3D mengayun terbuka dari engsel kiri */
+@keyframes book3dCoverSwingOpen {
   0% {
+    opacity: 1;
+    transform: rotateY(0deg);
+  }
+  72% {
+    opacity: 1;
+    transform: rotateY(-145deg);
+  }
+  100% {
     opacity: 0;
-    transform: scale(0.9) translateY(16px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: rotateY(-165deg);
   }
 }
 
-@keyframes openBookLeftLeaf {
+/* Badan buku 3D sedikit miring saat terbuka lalu tegak menghadap pembaca */
+@keyframes book3dBodySettle {
   0% {
-    opacity: 0.25;
-    transform: translateX(28%) scaleX(0.78);
+    opacity: 0.75;
+    transform: rotateY(14deg) scale(0.96);
+  }
+  55% {
+    opacity: 1;
+    transform: rotateY(-3deg) scale(1);
   }
   100% {
     opacity: 1;
-    transform: translateX(0%) scaleX(1);
-  }
-}
-
-@keyframes openBookRightLeaf {
-  0% {
-    opacity: 0.25;
-    transform: translateX(-28%) scaleX(0.78);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0%) scaleX(1);
+    transform: rotateY(0deg) scale(1);
   }
 }
 
@@ -963,11 +1030,11 @@ body {
 @keyframes pageFlipIn {
   0% {
     opacity: 0.35;
-    transform: translateX(10px);
+    transform: perspective(1000px) rotateY(-14deg);
   }
   100% {
     opacity: 1;
-    transform: translateX(0);
+    transform: perspective(1000px) rotateY(0deg);
   }
 }
 
@@ -980,7 +1047,7 @@ body {
     align-items: center;
   }
 
-  .book-cover {
+  .book-3d-stage {
     width: 100%;
   }
 
@@ -1033,6 +1100,10 @@ body {
     font-size: 1.15rem;
   }
 
+  .front-cover-title {
+    font-size: 1.45rem;
+  }
+
   .book-cover {
     padding: 10px;
   }
@@ -1040,40 +1111,6 @@ body {
   .book-pages {
     grid-template-columns: 1fr;
     min-height: auto;
-  }
-
-  .journal-screen:not(.hidden) .openbook-card .page-left,
-  .openbook-card.is-opening .page-left {
-    transform-origin: bottom center;
-    animation: openBookTopMobile 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .journal-screen:not(.hidden) .openbook-card .page-right,
-  .openbook-card.is-opening .page-right {
-    transform-origin: top center;
-    animation: openBookBottomMobile 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  @keyframes openBookTopMobile {
-    0% {
-      opacity: 0.25;
-      transform: translateY(20%) scaleY(0.78);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0%) scaleY(1);
-    }
-  }
-
-  @keyframes openBookBottomMobile {
-    0% {
-      opacity: 0.25;
-      transform: translateY(-20%) scaleY(0.78);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0%) scaleY(1);
-    }
   }
 
   .page {
